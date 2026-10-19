@@ -66,7 +66,7 @@ button{touch-action:manipulation}
 .badge{padding:6px 9px;border-radius:999px;background:var(--mint);color:var(--navy);font-size:11px;font-weight:850}
 .label{display:block;font-size:13px;font-weight:850;color:#3b4763;margin:12px 0 7px}
 .member-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.skip-choice-wrap{margin-top:18px;padding-top:14px;border-top:1px solid #edf1f3}.skip-choice{min-height:48px;background:#fff7f7;color:#b5414c;border:1px solid #f0c5c9}
-.member-btn{min-height:50px;border:1px solid var(--line);background:#fff;border-radius:13px;color:#35415f;font-weight:850;cursor:pointer}
+.member-btn{min-height:50px;border:1px solid var(--line);background:#fff;border-radius:13px;color:#35415f;font-weight:850;cursor:pointer}.member-btn.other{border-style:dashed;border-color:var(--aqua);background:#f7fbfc;color:var(--navy)}
 .member-btn.active{background:var(--mint);border-color:var(--blue);color:var(--navy);box-shadow:0 0 0 3px rgba(149,204,221,.25)}
 .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .menu-card{border:1px solid var(--line);border-radius:15px;padding:12px;background:#fff;cursor:pointer;transition:.12s;overflow:hidden}.menu-card.has-photo{padding:0}.menu-photo{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#eef2f4}.menu-photo-body{padding:12px}.official-menu-link{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:11px;font-weight:850;color:var(--blue);text-decoration:none}.official-menu-link:hover{text-decoration:underline}
@@ -432,12 +432,21 @@ function renderHeader(){
   $("#countdown").textContent=countdownText(st.slot);
 }
 
+function nextOtherName(){
+  const nums=slotOrders(st.slot)
+    .map(o=>String(o.member_name||"").match(/^기타\s+(\d+)$/))
+    .filter(Boolean)
+    .map(m=>Number(m[1]));
+  let n=1;
+  while(nums.includes(n))n++;
+  return "기타 "+n;
+}
 function renderMemberPicker(){
   const responded=new Set(slotOrders(st.slot).map(o=>o.member_name));
   const available=activeU().filter(u=>!responded.has(u.name));
-  $("#memberGrid").innerHTML=available.length
-    ? available.map(u=>`<button class="member-btn ${st.member===u.name?"active":""}" data-member="${esc(u.name)}">${esc(u.name)}</button>`).join("")
-    : '<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:18px">모두 응답했습니다.</div>';
+  const normal=available.map(u=>`<button class="member-btn ${st.member===u.name?"active":""}" data-member="${esc(u.name)}">${esc(u.name)}</button>`).join("");
+  const other=`<button class="member-btn other" data-other-member>＋ 기타</button>`;
+  $("#memberGrid").innerHTML=normal+other;
 }
 
 function renderMenu(){
@@ -666,8 +675,19 @@ $("#orderTabs").onclick=e=>{
   st.slot=Number(b.dataset.slot);st.member=null;st.qty[st.slot]={};st.custom[st.slot]=[];st.note[st.slot]="";render();
 };
 $("#memberGrid").onclick=e=>{
+  const other=e.target.closest("[data-other-member]");
+  if(other){
+    st.member=nextOtherName();
+    st.qty[st.slot]={};
+    st.custom[st.slot]=[];
+    st.note[st.slot]="";
+    renderOrderForm();
+    return;
+  }
   const b=e.target.closest("[data-member]");if(!b)return;
-  st.member=b.dataset.member;localStorage.setItem("meal-last-member",st.member);renderOrderForm();
+  st.member=b.dataset.member;
+  localStorage.setItem("meal-last-member",st.member);
+  renderOrderForm();
 };
 $("#menuGrid").onclick=e=>{
   if(e.target.closest("[data-official-link]"))return;
