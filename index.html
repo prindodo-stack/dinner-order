@@ -139,7 +139,7 @@ details.admin-block[open]>summary:after{content:"−"}
 .modal{width:min(520px,100%);background:#fff;border-radius:22px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.24)}
 .modal h3{margin:0 0 12px;color:var(--navy)}
 .modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#17223c;color:#fff;padding:11px 14px;border-radius:12px;display:none;z-index:80;box-shadow:0 12px 28px rgba(0,0,0,.2);font-size:13px}
+.floating-order-btn{position:fixed;right:18px;bottom:18px;z-index:70;border:0;border-radius:999px;padding:13px 17px;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;font-weight:900;box-shadow:0 12px 28px rgba(41,54,129,.28);cursor:pointer}.floating-order-btn:hover{transform:translateY(-1px)}.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#17223c;color:#fff;padding:11px 14px;border-radius:12px;display:none;z-index:80;box-shadow:0 12px 28px rgba(0,0,0,.2);font-size:13px}
 @media(min-width:860px){
   .main-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}
   .order-footer{position:static}
@@ -161,6 +161,7 @@ details.admin-block[open]>summary:after{content:"−"}
   .summary-stats{grid-template-columns:1fr 1fr}
   .admin-hero{grid-template-columns:1fr 1fr}
   .admin-row{grid-template-columns:1fr auto auto}
+  .floating-order-btn{right:12px;bottom:12px;padding:12px 14px}
 }
 </style>
 </head>
@@ -321,6 +322,7 @@ details.admin-block[open]>summary:after{content:"−"}
   </div>
 </div>
 
+<button id="floatingOrderBtn" class="floating-order-btn">🍚 주문화면으로</button>
 <div id="toast" class="toast"></div>
 
 <script type="module">
@@ -732,8 +734,15 @@ $("#saveBtn").onclick=async()=>{
 };
 $("#orders").onclick=e=>{const b=e.target.closest("[data-cancel]");if(b)cancelOrder(b.dataset.cancel)};
 
+function goToOrderScreen(){
+  $("#adminPanel").classList.add("hidden");
+  $("#userView").classList.remove("hidden");
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
 $("#adminToggle").onclick=()=>{$("#userView").classList.add("hidden");$("#adminPanel").classList.remove("hidden");renderAdmin()};
-$("#backToOrder").onclick=()=>{$("#adminPanel").classList.add("hidden");$("#userView").classList.remove("hidden");render()};
+$("#backToOrder").onclick=goToOrderScreen;
+$("#floatingOrderBtn").onclick=goToOrderScreen;
 $("#copySummaryBtn").onclick=async()=>{
   const r=restaurant(st.slot),list=slotOrders(st.slot),counts={};
   list.filter(o=>o.will_eat).forEach(o=>(o.items||[]).forEach(i=>{const n=itemName(i);counts[n]=(counts[n]||0)+Number(i.quantity||0)}));
