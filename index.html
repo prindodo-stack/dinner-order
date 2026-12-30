@@ -82,8 +82,8 @@ button{touch-action:manipulation}
 .input{width:100%;border:1px solid #d9e2e5;border-radius:12px;padding:12px 13px;background:#fff;outline:none}
 .input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(149,204,221,.22)}
 .custom-list{display:grid;gap:8px;margin-top:8px}
-.custom-row{display:grid;grid-template-columns:1fr auto auto;gap:7px;align-items:center;padding:9px;border:1px dashed var(--aqua);background:#f8fbfc;border-radius:12px}
-.custom-name{font-weight:850;color:var(--navy)}
+.custom-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px;align-items:center;padding:9px;border:1px dashed var(--aqua);background:#f8fbfc;border-radius:12px}
+.custom-name{font-weight:850;color:var(--navy);overflow-wrap:anywhere}
 .custom-meta{font-size:11px;color:var(--muted);margin-top:2px}
 .order-footer{position:sticky;bottom:10px;margin-top:14px;z-index:8}
 .order-submit{min-height:54px;font-size:15px;box-shadow:0 12px 24px rgba(66,116,217,.22)}
@@ -163,6 +163,71 @@ details.admin-block[open]>summary:after{content:"−"}
   .admin-row{grid-template-columns:1fr auto auto}
   .floating-order-btn{right:12px;bottom:12px;padding:12px 14px}
 }
+
+/* Mobile-first navigation, order workspace and management */
+:root{--navy:#293681;--blue:#4274D9;--bg:#f5f7fa;--line:#e0e6ef;--text:#26334b;--muted:#657188;--shadow:0 3px 16px rgba(38,52,95,.055)}
+body{background:var(--bg);font-size:15px;line-height:1.5}
+.app{max-width:960px;padding:22px 18px calc(110px + env(safe-area-inset-bottom))}
+.topbar{margin-bottom:18px}.brand h1{font-size:24px}.brand p{font-size:13px}
+.logo{background:var(--navy);box-shadow:none}
+.hero{padding:18px 20px;border-radius:18px;box-shadow:none}
+.hero-row>div:first-child{min-width:0}.hero h2{font-size:26px;overflow-wrap:anywhere}
+.deadline{flex-shrink:0;white-space:nowrap;min-width:110px}.deadline strong{font-variant-numeric:tabular-nums}
+.countdown{font-size:12px;white-space:normal}.hero small,.hero p,.deadline span{opacity:1}
+.hero.theme-cafe,.hero.theme-default{background:#293681}.hero.theme-korean{background:#35685f}.hero.theme-chinese{background:#943f31}.hero.theme-snack{background:#8c4565}.hero.theme-cutlet{background:#795936}
+.order-tabs{gap:8px}.order-tab{min-height:62px}.order-tab.active{border:2px solid var(--navy);padding:11px;box-shadow:none}
+.card{border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.main-grid{display:block}.section-title{align-items:flex-start}.section-title h3{font-size:19px;line-height:1.35}.section-title p{font-size:13px;line-height:1.5}
+.badge{white-space:normal;text-align:center;font-size:12px;max-width:42%}
+.btn,.icon-btn{min-height:44px;border-radius:11px;transition:background .15s}
+.btn-primary{background:var(--navy)}.btn-primary:hover{background:#354393}.btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+.label{font-size:14px}
+.member-grid{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.member-btn{min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 6px;font-size:15px;white-space:normal;overflow-wrap:anywhere}
+.member-btn .status-label{font-size:11px;font-weight:700;line-height:1.25}
+.member-btn.eaten{background:#eaf7ef;border-color:#cae6d5}.member-btn.eaten .status-label{color:#197449}
+.member-btn.skipped{background:#fff0f1;border-color:#f1d3d5}.member-btn.skipped .status-label{color:#a63746}
+.member-btn.unanswered{background:#f7f9fb}.member-btn.unanswered .status-label{color:#687386}
+.member-btn.active{border:2px solid var(--navy);box-shadow:0 0 0 2px #dae4fa}
+.member-btn.other{background:#eef3ff;border-color:#aabce8}.member-btn.other .status-label{color:#536492}
+.skip-choice-wrap{margin-top:20px;padding-top:18px}.skip-choice{font-weight:800}
+.menu-tools{display:grid;gap:10px;margin:7px 0 12px}.search-field{position:relative}.search-field input{padding-left:39px;padding-right:12px;min-height:46px}.search-field svg{position:absolute;left:12px;top:14px;color:var(--muted);pointer-events:none}
+.filter-list{display:flex;gap:7px;flex-wrap:wrap}.filter-btn{border:1px solid var(--line);border-radius:999px;background:#fff;padding:8px 13px;min-height:40px;color:#4c5870;cursor:pointer;font-size:13px;font-weight:750}.filter-btn.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.menu-card{padding:11px 12px;border-radius:12px;min-width:0;display:flex;align-items:center;gap:10px;cursor:default;overflow:visible}.menu-card-content{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1;min-width:0}.menu-info{flex:1;min-width:0}.menu-name{font-size:15px;line-height:1.4;overflow-wrap:anywhere}.menu-price{font-size:13px;color:var(--muted)}
+.menu-card.selected{background:#f0f4ff;border-color:#7291df;box-shadow:none}
+.menu-card .qty-row{margin:0;flex-shrink:0;gap:4px}.qty-btn{width:44px;height:44px;border-radius:10px;font-size:23px;line-height:1;flex-shrink:0}.qty-btn.plus{background:var(--navy);border-color:var(--navy)}.qty{min-width:20px;font-size:15px}.qty-btn:focus-visible,.member-btn:focus-visible,.filter-btn:focus-visible,.nav-btn:focus-visible{outline:3px solid #9db8ee;outline-offset:2px}
+.popular{font-size:10px;background:#e6edff;color:#394b95;white-space:nowrap;margin-left:0;margin-top:3px}.recent-tag{background:#e6f3ec;color:#206440}
+.menu-card.has-photo{padding:11px 12px}.menu-card .menu-photo{width:72px;aspect-ratio:1;flex-shrink:0;border-radius:8px}.menu-card .official-menu-link{font-size:12px}
+.input{min-height:46px;font-size:15px}
+.order-footer{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));z-index:12;background:#fff;border:1px solid var(--line);padding:12px;border-radius:15px;box-shadow:0 -2px 20px rgba(38,52,95,.12);margin-top:18px}
+.checkout-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}.checkout-top strong{font-size:22px;color:var(--navy);font-variant-numeric:tabular-nums}.checkout-top span{font-size:13px;color:var(--muted)}
+.order-submit{min-height:47px;font-size:16px;box-shadow:none}
+.complete-card{padding:18px}.complete-card p{font-size:14px}.complete-item{font-size:15px}.complete-actions{gap:8px}
+.summary-card{gap:14px}.response-panel{padding:16px;border:1px solid var(--line);border-radius:14px;background:#f8fafc}.response-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800}.response-head strong{color:var(--navy);font-variant-numeric:tabular-nums}.response-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:#e1e5eb;margin:11px 0}.response-bar span{height:100%}.response-meta{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:6px}.response-meta strong{display:block;font-size:20px}.response-meta small{font-size:12px;color:var(--muted)}.response-meta .ate{color:#218a67}.response-meta .skipped{color:#b5414c}.response-meta .pending{color:#657188}.guest-meta{font-size:12px;color:var(--muted);text-align:right;margin-top:8px}
+.summary-stats{grid-template-columns:repeat(4,1fr)}.stat{padding:10px 4px}.stat span{font-size:12px}.stat strong{font-size:21px}
+.summary-menu{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}.summary-menu:empty{display:none}.menu-summary-line{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-bottom:1px solid #edf1f4;font-size:14px}.menu-summary-line:last-child{border-bottom:0}.menu-summary-line strong{flex-shrink:0;color:var(--navy)}
+.summary-total strong{font-size:24px}.summary-total span{font-size:14px}.person-row{grid-template-columns:minmax(66px,auto) minmax(0,1fr) auto;gap:10px}.person-row .avatar{display:none}.person-name{font-size:14px;white-space:normal;overflow-wrap:anywhere}.person-order{font-size:14px;overflow-wrap:anywhere}.cancel-btn{min-height:44px;padding:8px 10px;font-size:12px}.person-note{font-size:12px}.order-group-title{font-size:14px}.order-group-title.pending{background:#f0f2f6;color:#566178}.missing-names{display:flex;flex-wrap:wrap;gap:7px;padding:12px 2px}.missing-name{background:#f3f5f8;color:#536079;border-radius:8px;padding:6px 9px;font-size:13px}
+.admin-hero{grid-template-columns:repeat(4,1fr)}.admin-metric strong{font-size:18px;overflow-wrap:anywhere}.admin-metric span{font-size:12px}
+.admin-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}.admin-tab{min-height:65px;padding:9px 8px;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;cursor:pointer;font-weight:850;font-size:14px}.admin-tab span{display:block;font-size:11px;font-weight:500;margin-top:3px;color:var(--muted)}.admin-tab.active{border-color:var(--navy);background:#edf2ff;box-shadow:0 0 0 1px var(--navy)}
+details.admin-block>summary{font-size:17px;padding:15px}.admin-content{padding:16px}.admin-block[open]>summary:after{display:none}
+.slot-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.inline-grid{grid-template-columns:1fr;align-items:stretch}.inline-grid input[type=time]{min-width:0;width:100%;min-height:48px}
+.danger-zone{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.admin-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.restaurant-block{border:1px solid var(--line);border-radius:13px;background:white;overflow:hidden}.restaurant-block>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px;cursor:pointer}.restaurant-block>summary::-webkit-details-marker{display:none}.restaurant-block>summary:after{content:"＋";color:var(--navy);font-weight:900}.restaurant-block[open]>summary:after{content:"−"}.restaurant-count{font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap}.restaurant-content{border-top:1px solid var(--line);padding:10px}.restaurant-title{background:var(--navy);font-size:14px;overflow-wrap:anywhere}.admin-row.menu-admin{grid-template-columns:minmax(0,1fr) auto auto auto}.admin-row .small{min-height:44px;font-size:12px}.admin-row.two{grid-template-columns:minmax(0,1fr) auto auto}
+.bottom-nav{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:0;width:min(960px,100%);display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));background:#fff;border:1px solid var(--line);border-bottom:0;border-radius:17px 17px 0 0;box-shadow:0 -5px 22px #2032590e}
+.nav-btn{display:flex;min-height:59px;align-items:center;justify-content:center;flex-direction:column;gap:3px;border:0;background:#fff;border-radius:11px;color:#687386;font-size:12px;font-weight:800;cursor:pointer}.nav-btn.active{background:#edf2ff;color:var(--navy)}.nav-btn svg{width:22px;height:22px}.toast{bottom:calc(82px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - 24px);text-align:center}
+.modal-backdrop{z-index:60}.modal{max-height:calc(100dvh - 30px);overflow:auto}
+@media(min-width:860px){.app{max-width:960px}.main-grid{display:block}.order-footer{position:sticky}.summary-card{max-width:none}}
+@media(max-width:700px){
+ .app{padding:13px 11px calc(108px + env(safe-area-inset-bottom))}.brand h1{font-size:21px}.brand p{font-size:12px}
+ .hero{padding:15px 13px}.hero h2{font-size:22px}.deadline{min-width:88px;padding:8px 7px}.deadline strong{font-size:20px}.hero-row{gap:8px}.hero p{font-size:12px}
+ .card{padding:15px}.member-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.member-btn{min-height:61px;font-size:14px}
+ .menu-grid{grid-template-columns:1fr}.summary-stats{grid-template-columns:repeat(2,1fr)}.person-row{grid-template-columns:minmax(63px,auto) minmax(0,1fr) auto}.person-row .cancel-btn{grid-column:auto;justify-self:end}
+ .admin-hero,.admin-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.slot-admin-grid{grid-template-columns:1fr}.admin-row.two{grid-template-columns:minmax(0,1fr) auto auto}
+ .admin-row.menu-admin{grid-template-columns:minmax(0,1fr) auto auto;gap:7px}.admin-row.menu-admin .admin-name{grid-column:1/-1}.admin-row.menu-admin .small{justify-self:end}.danger-zone{grid-template-columns:1fr 1fr}
+}
+@media(max-width:350px){.member-grid{grid-template-columns:repeat(2,1fr)}.hero h2{font-size:20px}.summary-card,.card{padding:12px}.menu-card{padding:9px}.qty-btn{width:44px}.person-row{gap:6px}}
+
 </style>
 </head>
 <body>
@@ -172,7 +237,7 @@ details.admin-block[open]>summary:after{content:"−"}
       <div class="logo">🍚</div>
       <div><h1>인사팀 밥당번</h1><p id="dateText"></p></div>
     </div>
-    <button class="icon-btn" id="adminToggle">⚙️ 밥 당번</button>
+    <button class="icon-btn" id="refreshBtn" type="button" aria-label="주문 정보 새로고침">새로고침</button>
   </header>
 
   <div id="banner" class="banner hidden"></div>
@@ -195,7 +260,7 @@ details.admin-block[open]>summary:after{content:"−"}
   </section>
 
   <div id="userView" class="main-grid">
-    <section class="stack">
+    <section class="stack" id="orderScreen">
       <div class="card" id="orderCard">
         <div class="section-title">
           <div><h3>내 주문</h3><p>이름을 선택하고 메뉴 수량만 고르면 끝납니다.</p></div>
@@ -210,9 +275,13 @@ details.admin-block[open]>summary:after{content:"−"}
 
           <div id="menuSection" class="hidden">
             <div class="skip-choice-wrap">
-              <button class="btn btn-wide skip-choice" id="skipOrderBtn">🙅 오늘은 안 먹어요</button>
+              <button class="btn btn-wide skip-choice" id="skipOrderBtn">오늘은 안 먹어요</button>
             </div>
             <label class="label" style="margin-top:18px">2. 메뉴 선택</label>
+            <div class="menu-tools">
+              <div class="search-field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="menuSearch" class="input" type="search" placeholder="메뉴 이름 검색" aria-label="메뉴 이름 검색" autocomplete="off"></div>
+              <div id="menuFilters" class="filter-list" aria-label="메뉴 분류"></div>
+            </div>
             <div id="menuGrid" class="menu-grid"></div>
             <button class="btn btn-light btn-wide" id="addCustomMenuBtn" style="margin-top:9px">+ 직접 메뉴 추가</button>
             <div id="customMenuList" class="custom-list"></div>
@@ -221,25 +290,32 @@ details.admin-block[open]>summary:after{content:"−"}
             <input id="noteInput" class="input" maxlength="100" placeholder="예: 곱빼기, 맵지 않게, 밥 조금">
 
             <div class="order-footer">
-              <button class="btn btn-primary btn-wide order-submit" id="saveBtn">주문 저장하기</button>
+              <div class="checkout-top"><span id="checkoutCount">선택 메뉴 0개</span><strong id="checkoutTotal">0원</strong></div>
+              <button class="btn btn-primary btn-wide order-submit" id="saveBtn" disabled>메뉴를 선택해 주세요</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="card summary-card">
+    <section class="card summary-card hidden" id="summaryScreen">
       <div class="section-title">
         <div><h3>현재 주문 현황</h3><p>메뉴별 수량과 주문자를 확인할 수 있습니다.</p></div>
         <span class="badge" id="respondCount">0명 응답</span>
       </div>
+      <div class="response-panel">
+        <div class="response-head"><span>정규 구성원 응답</span><strong id="responseRate">0 / 0명</strong></div>
+        <div class="response-bar" role="img" aria-label="응답 현황" id="responseBar"><span id="responseEat" style="background:#218a67"></span><span id="responseSkip" style="background:#d78588"></span></div>
+        <div class="response-meta"><div><strong id="regularEat" class="ate">0명</strong><small>주문 완료</small></div><div><strong id="regularSkip" class="skipped">0명</strong><small>식사 안 함</small></div><div><strong id="regularMissing" class="pending">0명</strong><small>미응답</small></div></div>
+        <div class="guest-meta" id="guestCount">기타 응답 0명 · 응답률에서 제외</div>
+      </div>
       <div class="summary-stats">
         <div class="stat"><strong id="eatCount">0</strong><span>주문자</span></div>
         <div class="stat"><strong id="skipCount">0</strong><span>안 먹어요</span></div>
-        <div class="stat"><strong id="totalMenuCount">0</strong><span>총 메뉴</span></div>
+        <div class="stat"><strong id="totalMenuCount">0</strong><span>총 주문 수량</span></div>
         <div class="stat"><strong id="menuKinds">0</strong><span>메뉴 종류</span></div>
       </div>
-      <div id="menuSummary" class="summary-menu"></div>
+      <div><h3 class="label" style="margin:0 0 8px">메뉴별 주문 내역</h3><div id="menuSummary" class="summary-menu"></div></div>
       <div id="orders" class="people-list"></div>
       <div class="summary-total"><span>예상 주문 금액</span><strong id="totalPrice">0원</strong></div>
     </section>
@@ -249,7 +325,7 @@ details.admin-block[open]>summary:after{content:"−"}
     <div class="card">
       <div class="section-title">
         <div><h3>밥 당번 대시보드</h3><p>오늘 주문 상태와 설정을 한 화면에서 관리합니다.</p></div>
-        <button class="btn btn-light small" id="backToOrder">주문 화면</button>
+        <button class="btn btn-light" id="backToOrder">주문 화면</button>
       </div>
       <div class="admin-hero">
         <div class="admin-metric"><span>현재 주문</span><strong id="adminRestaurant">-</strong></div>
@@ -257,12 +333,16 @@ details.admin-block[open]>summary:after{content:"−"}
         <div class="admin-metric"><span>미응답</span><strong id="adminMissing">0명</strong></div>
         <div class="admin-metric"><span>예상금액</span><strong id="adminTotal">0원</strong></div>
       </div>
-      <button class="btn btn-soft btn-wide" id="copySummaryBtn">📋 주문 요약 복사</button>
+      <div class="admin-actions"><button class="btn btn-primary" id="copySummaryBtn">주문 요약 복사</button><button class="btn btn-light" id="adminToSummary">주문 현황 보기</button></div>
     </div>
 
-    <div style="height:10px"></div>
-
-    <details class="admin-block" open>
+    <div class="admin-tabs" aria-label="관리 기능">
+      <button class="admin-tab active" data-admin-page="settings">오늘 주문 설정<span>식당·시간</span></button>
+      <button class="admin-tab" data-admin-page="orders">주문 관리<span>응답·취합</span></button>
+      <button class="admin-tab" data-admin-page="restaurants">식당·메뉴 관리<span>메뉴·가격</span></button>
+      <button class="admin-tab" data-admin-page="members">사용자 관리<span>등록·수정</span></button>
+    </div>
+    <details class="admin-block" id="admin-settings" open>
       <summary>오늘 주문 설정</summary>
       <div class="admin-content">
         <div class="slot-admin-grid">
@@ -293,7 +373,11 @@ details.admin-block[open]>summary:after{content:"−"}
       </div>
     </details>
 
-    <details class="admin-block">
+    <details class="admin-block hidden" id="admin-orders" open>
+      <summary>주문 관리</summary>
+      <div class="admin-content"><div id="adminResponses"></div><div id="adminMenuSummary" class="summary-menu" style="margin-top:12px"></div><button class="btn btn-light btn-wide" id="adminMoreOrders" style="margin-top:12px">주문자별 현황 보기</button></div>
+    </details>
+    <details class="admin-block hidden" id="admin-members" open>
       <summary>사용자 관리</summary>
       <div class="admin-content">
         <button class="btn btn-light btn-wide" id="addMemberBtn">+ 사용자 추가</button>
@@ -301,10 +385,11 @@ details.admin-block[open]>summary:after{content:"−"}
       </div>
     </details>
 
-    <details class="admin-block">
+    <details class="admin-block hidden" id="admin-restaurants" open>
       <summary>식당 · 메뉴 관리</summary>
       <div class="admin-content">
         <button class="btn btn-light btn-wide" id="addRestaurantBtn">+ 식당/매장 추가</button>
+        <div style="margin-top:10px"><input class="input" id="restaurantSearch" type="search" placeholder="식당 또는 메뉴 검색" aria-label="식당 또는 메뉴 검색"></div>
         <div id="restaurantAdminList" class="admin-list" style="margin-top:9px"></div>
       </div>
     </details>
@@ -312,7 +397,7 @@ details.admin-block[open]>summary:after{content:"−"}
 </div>
 
 <div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <h3 id="modalTitle"></h3>
     <div id="modalBody"></div>
     <div class="modal-actions">
@@ -322,8 +407,12 @@ details.admin-block[open]>summary:after{content:"−"}
   </div>
 </div>
 
-<button id="floatingOrderBtn" class="floating-order-btn">🍚 주문화면으로</button>
-<div id="toast" class="toast"></div>
+<nav class="bottom-nav" aria-label="주요 화면">
+  <button id="navOrder" class="nav-btn active" data-screen="order" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M20 3c-4 2-5 5-5 10h5M20 3v18"/></svg>주문하기</button>
+  <button id="navSummary" class="nav-btn" data-screen="summary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4"/></svg>주문 현황</button>
+  <button id="navAdmin" class="nav-btn" data-screen="admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="white"/><circle cx="16" cy="12" r="2" fill="white"/><circle cx="10" cy="17" r="2" fill="white"/></svg>밥 당번</button>
+</nav>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
 const SUPABASE_URL="https://zyuybhszykxuafzriksn.supabase.co";
@@ -334,7 +423,7 @@ const $=s=>document.querySelector(s);
 const st={
   restaurants:[],menus:[],members:[],days:[],orders:[],popularity:[],
   slot:1,member:null,qty:{1:{},2:{}},custom:{1:[],2:[]},note:{1:"",2:""},
-  editing:false
+  editing:false,screen:"order",adminPage:"settings",menuQuery:"",menuFilter:"all",busy:false,lastMember:"",restaurantQuery:"",openRestaurants:new Set()
 };
 
 function dateKey(){
@@ -396,7 +485,7 @@ function cutoffPassed(s){
 function countdownText(s){
   const d=day(s); if(!d?.cutoff_time)return"마감시간 미설정";
   const now=timeNow(),cut=d.cutoff_time.slice(0,5);
-  if(now>=cut)return"주문 마감";
+  if(now>=cut)return"마감 시간 경과 · 주문 가능";
   const [h1,m1]=now.split(":").map(Number),[h2,m2]=cut.split(":").map(Number);
   const diff=h2*60+m2-(h1*60+m1);
   if(diff<=60)return `${diff}분 남음`;
@@ -417,7 +506,7 @@ function renderHeader(){
   [1,2].forEach(s=>{
     const r=restaurant(s),d=day(s),tab=document.querySelector(`[data-slot="${s}"]`);
     $("#tabName"+s).textContent=r?.name||("주문 "+s);
-    $("#tabTime"+s).textContent=(d?.cutoff_time?.slice(0,5)||"--:--")+" 마감";
+    $("#tabTime"+s).textContent=(d?.cutoff_time?.slice(0,5)||"--:--")+(cutoffPassed(s)?" · 추가 주문 가능":" 기준 마감");
     tab?.classList.toggle("active",st.slot===s);
     setTheme(tab,"theme-",r);
   });
@@ -443,98 +532,130 @@ function nextOtherName(){
   while(nums.includes(n))n++;
   return "기타 "+n;
 }
+
+function localGet(k){try{return localStorage.getItem(k)||""}catch{return""}}
+function localSet(k,v){try{localStorage.setItem(k,v)}catch{}}
+function regularMember(name){return activeU().some(u=>u.name===name)}
 function renderMemberPicker(){
-  const responded=new Set(slotOrders(st.slot).map(o=>o.member_name));
-  const available=activeU().filter(u=>!responded.has(u.name));
-  const normal=available.map(u=>`<button class="member-btn ${st.member===u.name?"active":""}" data-member="${esc(u.name)}">${esc(u.name)}</button>`).join("");
-  const other=`<button class="member-btn other" data-other-member>＋ 기타</button>`;
-  $("#memberGrid").innerHTML=normal+other;
+  const list=slotOrders(st.slot), responded=new Map(list.map(o=>[o.member_name,o]));
+  const last=localGet("meal-last-member");
+  const users=activeU().slice().sort((a,b)=>Number(b.name===last)-Number(a.name===last));
+  const guestNames=list.filter(o=>!regularMember(o.member_name)).map(o=>o.member_name);
+  if(st.member&&!regularMember(st.member)&&!guestNames.includes(st.member))guestNames.push(st.member);
+  const button=(name,guest=false)=>{
+    const o=responded.get(name),status=o?(o.will_eat?"eaten":"skipped"):"unanswered";
+    const label=o?(o.will_eat?"주문 완료":"식사 안 함"):(guest?"추가 인원":"미응답");
+    return `<button type="button" class="member-btn ${status} ${st.member===name?"active":""}" aria-pressed="${st.member===name}" data-member="${esc(name)}"><span>${esc(name)}</span><span class="status-label">${label}</span></button>`;
+  };
+  const html=users.map(u=>button(u.name)).join("")+guestNames.map(n=>button(n,true)).join("")+`<button type="button" class="member-btn other" data-other-member><span>＋ 기타</span><span class="status-label">추가 인원</span></button>`;
+  const grid=$("#memberGrid");
+  if(grid._html!==html){grid.innerHTML=html;grid._html=html}
 }
+function menuCategory(m){
+ const n=String(m.name||"");
+ if(/김밥/.test(n))return"김밥";
+ if(/라면|라멘|우동|국수|쫄면|냉면|짜장|짬뽕|파스타|칼국수|수제비|소바|스파게티/.test(n))return"면류";
+ if(/떡볶이|튀김|순대|떡꼬치|어묵|만두|핫도그|소떡/.test(n))return"분식";
+ if(/커피|라떼|아메리카노|모카|에이드|스무디|주스|프라페|초코|음료|밀크티|차$|티$/.test(n))return"음료";
+ if(/도시락/.test(n))return"도시락";
+ if(/밥|찌개|국밥|정식|덮밥|카레|돈까스|돈가스|돈카츠|비빔|제육|백반|탕|국$/.test(n))return"식사류";
+ return"기타 메뉴";
+}
+function recentKey(){return "meal-recent:"+encodeURIComponent(st.member||"")+":"+String(restaurant(st.slot)?.id||"")}
+function recentSet(){try{return new Set(JSON.parse(localGet(recentKey())||"[]"))}catch{return new Set()}}
+function rememberMenus(items){const ids=items.map(i=>i.menu_id).filter(Boolean);if(ids.length)localSet(recentKey(),JSON.stringify([...new Set([...ids,...recentSet()])].slice(0,20)))}
+function selectedItems(){
+ const regular=Object.entries(st.qty[st.slot]).filter(([,q])=>Number(q)>0).map(([menu_id,quantity])=>({menu_id,quantity:Number(quantity)}));
+ const custom=(st.custom[st.slot]||[]).filter(x=>Number(x.quantity)>0).map(x=>({custom_name:x.name,custom_price:Number(x.price||0),quantity:Number(x.quantity)}));
+ return [...regular,...custom];
+}
+function updateCheckout(){
+ const items=selectedItems(),quantity=items.reduce((s,i)=>s+Number(i.quantity||0),0),total=items.reduce((s,i)=>s+itemPrice(i)*Number(i.quantity||0),0);
+ $("#checkoutCount").textContent="선택 메뉴 "+quantity+"개";
+ $("#checkoutTotal").textContent=money(total);
+ const b=$("#saveBtn");
+ b.disabled=st.busy||!st.member||quantity===0;
+ b.textContent=st.busy?"저장 중…":!quantity?"메뉴를 선택해 주세요":money(total)+(cutoffPassed(st.slot)?" 추가 주문하기":st.editing?" 수정 저장하기":" 주문하기");
+ $("#skipOrderBtn").disabled=st.busy;
+}
+function resetDraft(member=null){
+ st.member=member;st.editing=false;st.qty[st.slot]={};st.custom[st.slot]=[];st.note[st.slot]="";
+ st.menuQuery="";st.menuFilter="all";$("#menuSearch").value="";$("#noteInput").value="";
+}
+function hasDraft(){return st.editing||selectedItems().length>0||!!String(st.note[st.slot]||"").trim()}
+async function confirmDiscard(){
+ if(!hasDraft()||currentOrder()&&!st.editing)return true;
+ return confirmModal("작성 중인 주문","아직 저장하지 않은 선택 내역이 있습니다. 변경하면 작성 중인 내용이 초기화됩니다.","변경하기");
+}
+
 
 function renderMenu(){
-  const r=restaurant(st.slot);
-  const pop=new Map((st.popularity||[]).map(p=>[p.menu_id,Number(p.total_quantity||0)]));
-  const menus=r?activeM().filter(m=>m.restaurant_id===r.id).sort((a,b)=>{
-    const d=(pop.get(b.id)||0)-(pop.get(a.id)||0);
-    return d!==0?d:Number(a.sort_order||0)-Number(b.sort_order||0);
-  }):[];
-  $("#menuGrid").innerHTML=menus.length?menus.map(m=>{
-    const q=Number(st.qty[st.slot][m.id]||0);
-    const isBon=r?.name==="본도시락";
-    const body=`<div class="${m.image_url?"menu-photo-body":""}">
-      <div class="menu-head"><div><div class="menu-name">${esc(m.name)}${(pop.get(m.id)||0)>0?'<span class="popular">자주 주문</span>':""}</div><div class="menu-price">${money(m.price)}</div></div></div>
-      ${isBon&&m.source_url?`<a class="official-menu-link" href="${esc(m.source_url)}" target="_blank" rel="noopener" data-official-link>공식 메뉴 사진 보기 ↗</a>`:""}
-      <div class="qty-row">
-        <button class="qty-btn" data-minus="${m.id}">−</button>
-        <span class="qty">${q}</span>
-        <button class="qty-btn plus" data-plus="${m.id}">+</button>
-      </div>
-    </div>`;
-    return `<div class="menu-card ${q>0?"selected":""} ${m.image_url?"has-photo":""}" data-menu="${m.id}">
-      ${m.image_url?`<img class="menu-photo" src="${esc(m.image_url)}" alt="${esc(m.name)}" loading="lazy" referrerpolicy="no-referrer">`:""}
-      ${body}
-    </div>`;
-  }).join(""):'<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:18px">등록된 메뉴가 없습니다.</div>';
-
-  $("#customMenuList").innerHTML=(st.custom[st.slot]||[]).map(x=>`<div class="custom-row">
-    <div><div class="custom-name">${esc(x.name)}</div><div class="custom-meta">${money(x.price)}</div></div>
-    <div class="qty-row" style="margin:0"><button class="qty-btn" data-cminus="${x.id}">−</button><span class="qty">${x.quantity}</span><button class="qty-btn plus" data-cplus="${x.id}">+</button></div>
-    <button class="btn btn-danger small" data-cdel="${x.id}">삭제</button>
-  </div>`).join("");
+ const r=restaurant(st.slot);
+ const pop=new Map((st.popularity||[]).map(p=>[String(p.menu_id),Number(p.total_quantity||0)]));
+ const recent=recentSet();
+ const menus=r?activeM().filter(m=>m.restaurant_id===r.id).sort((a,b)=>{
+   const recentDiff=Number(recent.has(b.id))-Number(recent.has(a.id));
+   const d=(pop.get(String(b.id))||0)-(pop.get(String(a.id))||0);
+   return recentDiff||d||Number(a.sort_order||0)-Number(b.sort_order||0);
+ }):[];
+ const cats=[...new Set(menus.map(menuCategory))];
+ const filters=[["all","전체"]];
+ if(menus.some(m=>recent.has(m.id)))filters.push(["recent","최근 주문"]);
+ if(menus.some(m=>(pop.get(String(m.id))||0)>0))filters.push(["popular","인기 메뉴"]);
+ if(cats.length>1)for(const c of cats)filters.push([c,c]);
+ if(!filters.some(f=>f[0]===st.menuFilter))st.menuFilter="all";
+ $("#menuFilters").innerHTML=filters.map(([v,n])=>`<button type="button" class="filter-btn ${v===st.menuFilter?"active":""}" data-filter="${esc(v)}" aria-pressed="${v===st.menuFilter}">${esc(n)}</button>`).join("");
+ const query=st.menuQuery.trim().toLocaleLowerCase().replace(/\s+/g,"");
+ const filtered=menus.filter(m=>(!query||String(m.name||"").toLocaleLowerCase().replace(/\s+/g,"").includes(query))&&(st.menuFilter==="all"||(st.menuFilter==="recent"&&recent.has(m.id))||(st.menuFilter==="popular"&&(pop.get(String(m.id))||0)>0)||st.menuFilter===menuCategory(m)));
+ $("#menuGrid").innerHTML=filtered.length?filtered.map(m=>{
+   const q=Number(st.qty[st.slot][m.id]||0),isBon=r?.name==="본도시락";
+   const recentTag=recent.has(m.id)?'<span class="popular recent-tag">최근 주문</span>':((pop.get(String(m.id))||0)>0?'<span class="popular">자주 주문</span>':"");
+   return `<div class="menu-card ${q>0?"selected":""} ${m.image_url?"has-photo":""}" data-menu="${esc(m.id)}">
+     ${m.image_url?`<img class="menu-photo" src="${esc(m.image_url)}" alt="${esc(m.name)}" loading="lazy" referrerpolicy="no-referrer">`:""}
+     <div class="menu-card-content"><div class="menu-info"><div class="menu-name">${esc(m.name)}</div><div class="menu-price">${money(m.price)}</div>${recentTag}
+     ${isBon&&m.source_url?`<a class="official-menu-link" href="${esc(m.source_url)}" target="_blank" rel="noopener" data-official-link>공식 메뉴 사진 보기 ↗</a>`:""}</div>
+     <div class="qty-row">${q>0?`<button type="button" class="qty-btn" aria-label="${esc(m.name)} 수량 줄이기" data-minus="${esc(m.id)}">−</button><span class="qty" aria-label="선택 수량">${q}</span>`:""}<button type="button" class="qty-btn plus" aria-label="${esc(m.name)} 수량 늘리기" data-plus="${esc(m.id)}">+</button></div></div></div>`;
+ }).join(""):`<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:20px">${menus.length?"검색 결과가 없습니다.":"등록된 메뉴가 없습니다."}</div>`;
+ $("#customMenuList").innerHTML=(st.custom[st.slot]||[]).map(x=>`<div class="custom-row">
+   <div><div class="custom-name">${esc(x.name)}</div><div class="custom-meta">${money(x.price)}</div></div>
+   <div class="qty-row" style="margin:0"><button class="qty-btn" aria-label="수량 줄이기" data-cminus="${x.id}">−</button><span class="qty">${x.quantity}</span><button class="qty-btn plus" aria-label="수량 늘리기" data-cplus="${x.id}">+</button></div>
+   <button class="btn btn-danger small" data-cdel="${x.id}">삭제</button></div>`).join("");
+ updateCheckout();
 }
+
 
 function renderOrderForm(){
-  const existing=currentOrder();
-  $("#selectedNameBadge").textContent=st.member||"이름 선택";
-
-  if(existing){
-    const total=(existing.items||[]).reduce((s,i)=>s+itemPrice(i)*Number(i.quantity||0),0);
-    $("#orderForm").classList.add("hidden");
-    $("#orderComplete").classList.remove("hidden");
-    $("#orderComplete").innerHTML=`
-      <h3>✓ ${esc(existing.member_name)}님 주문 완료</h3>
-      <p>주문 내용은 아래에서 확인하거나 다시 수정할 수 있습니다.</p>
+ const existing=currentOrder();
+ $("#selectedNameBadge").textContent=st.member||"이름 선택";
+ if(existing&&!st.editing){
+   const total=(existing.items||[]).reduce((s,i)=>s+itemPrice(i)*Number(i.quantity||0),0);
+   $("#orderForm").classList.add("hidden");$("#orderComplete").classList.remove("hidden");
+   $("#orderComplete").innerHTML=`
+      <h3>✓ ${esc(existing.member_name)}님 ${existing.will_eat?"주문 완료":"식사 안 함 응답 완료"}</h3>
+      <p>${existing.will_eat?"저장된 주문 내용을 확인하거나 수정할 수 있습니다.":"오늘 식사하지 않는 것으로 응답했습니다."}</p>
       <div class="complete-items">
-        ${existing.will_eat?(existing.items||[]).map(i=>`<div class="complete-item"><span>${esc(itemName(i))} ×${i.quantity}</span><strong>${money(itemPrice(i)*i.quantity)}</strong></div>`).join(""):'<div class="complete-item"><span>주문 안 함</span><strong>-</strong></div>'}
+        ${existing.will_eat?(existing.items||[]).map(i=>`<div class="complete-item"><span>${esc(itemName(i))} ×${i.quantity}</span><strong>${money(itemPrice(i)*i.quantity)}</strong></div>`).join(""):'<div class="complete-item"><span>오늘은 안 먹어요</span><strong>—</strong></div>'}
       </div>
+      ${existing.note?`<div class="person-note">요청사항: ${esc(existing.note)}</div>`:""}
       <div class="complete-item"><span>합계</span><strong>${money(total)}</strong></div>
-      <div class="complete-actions" style="margin-top:12px"><button class="btn btn-light" id="editMyOrder">내 주문 수정</button><button class="btn btn-danger" id="cancelMyOrder">주문 취소</button></div>
-      <button class="btn btn-soft btn-wide" id="newOrderBtn" style="margin-top:8px">＋ 다른 사람 주문하기</button>`;
-    $("#editMyOrder").onclick=()=>loadExistingForEdit(existing);
-    $("#cancelMyOrder").onclick=()=>cancelOrder(existing.member_name);
-    $("#newOrderBtn").onclick=()=>{
-      st.member=null;
-      st.qty[st.slot]={};
-      st.custom[st.slot]=[];
-      st.note[st.slot]="";
-      renderOrderForm();
-      document.querySelector("#orderCard")?.scrollIntoView({behavior:"smooth",block:"start"});
-    };
-  }else{
-    $("#orderComplete").classList.add("hidden");
-    $("#orderForm").classList.remove("hidden");
-    renderMemberPicker();
-    $("#menuSection").classList.toggle("hidden",!st.member);
-    if(st.member){
-      renderMenu();
-      $("#noteInput").value=st.note[st.slot]||"";
-      $("#saveBtn").disabled=false;
-      $("#saveBtn").textContent=cutoffPassed(st.slot)?"마감 후 주문하기":"주문 저장하기";
-    }
-  }
+      <div class="complete-actions" style="margin-top:12px"><button class="btn btn-light" id="editMyOrder">내 주문 수정</button><button class="btn btn-danger" id="cancelMyOrder">응답 취소</button></div>
+      <button class="btn btn-primary btn-wide" id="newOrderBtn" style="margin-top:8px">＋ 다른 사람 주문하기</button>`;
+   $("#editMyOrder").onclick=()=>loadExistingForEdit(existing);
+   $("#cancelMyOrder").onclick=()=>cancelOrder(existing.member_name);
+   $("#newOrderBtn").onclick=()=>{resetDraft();renderOrderForm();$("#orderCard").scrollIntoView({behavior:"smooth",block:"start"})};
+ }else{
+   $("#orderComplete").classList.add("hidden");$("#orderForm").classList.remove("hidden");
+   renderMemberPicker();$("#menuSection").classList.toggle("hidden",!st.member);
+   if(st.member){$("#menuSearch").value=st.menuQuery;$("#noteInput").value=st.note[st.slot]||"";renderMenu()}
+ }
 }
-
 function loadExistingForEdit(o){
-  st.qty[st.slot]={};st.custom[st.slot]=[];st.note[st.slot]=o.note||"";
-  (o.items||[]).forEach(i=>{
-    if(i.menu_id)st.qty[st.slot][i.menu_id]=Number(i.quantity||1);
-    else st.custom[st.slot].push({id:crypto.randomUUID(),name:i.custom_name||"직접 메뉴",price:Number(i.custom_price||0),quantity:Number(i.quantity||1)});
-  });
-  $("#orderComplete").classList.add("hidden");
-  $("#orderForm").classList.remove("hidden");
-  $("#menuSection").classList.remove("hidden");
-  renderMemberPicker();renderMenu();
-  $("#noteInput").value=st.note[st.slot];
+ resetDraft(o.member_name);st.editing=true;st.note[st.slot]=o.note||"";
+ (o.items||[]).forEach(i=>{
+  if(i.menu_id)st.qty[st.slot][i.menu_id]=Number(i.quantity||1);
+  else st.custom[st.slot].push({id:crypto.randomUUID(),name:i.custom_name||"직접 메뉴",price:Number(i.custom_price||0),quantity:Number(i.quantity||1)});
+ });
+ renderOrderForm();
 }
 
 function renderSummary(){
@@ -543,7 +664,15 @@ function renderSummary(){
   $("#respondCount").textContent=list.length+"명 응답";
   const totalMenuCount=Object.values(count).reduce((sum,n)=>sum+Number(n||0),0);
   $("#eatCount").textContent=e.length;$("#skipCount").textContent=s.length;$("#totalMenuCount").textContent=totalMenuCount;$("#menuKinds").textContent=Object.keys(count).length;
-  $("#menuSummary").innerHTML=Object.entries(count).map(([n,c])=>`<span class="chip">${esc(n)} × ${c}</span>`).join("");
+  $("#menuSummary").innerHTML=Object.entries(count).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<div class="menu-summary-line"><span>${esc(n)}</span><strong>${c}개</strong></div>`).join("")||'<div class="menu-summary-line">아직 주문한 메뉴가 없습니다.</div>';
+  const regs=new Set(activeU().map(u=>u.name)),regEat=e.filter(o=>regs.has(o.member_name)).length,regSkip=s.filter(o=>regs.has(o.member_name)).length,miss=missingNames(st.slot),n=regs.size,regResp=regEat+regSkip,guest=list.filter(o=>!regs.has(o.member_name)).length;
+  $("#responseRate").textContent=regResp+" / "+n+"명 ("+(n?Math.round(regResp/n*100):0)+"%)";
+  $("#responseEat").style.width=(n?regEat/n*100:0)+"%";$("#responseSkip").style.width=(n?regSkip/n*100:0)+"%";
+  $("#responseBar").setAttribute("aria-label","주문 "+regEat+"명, 식사 안 함 "+regSkip+"명, 미응답 "+miss.length+"명");
+  $("#regularEat").textContent=regEat+"명";$("#regularSkip").textContent=regSkip+"명";$("#regularMissing").textContent=miss.length+"명";
+  $("#guestCount").textContent="기타 응답 "+guest+"명 · 응답률에서 제외";
+  $("#adminResponses").innerHTML=`<div class="response-head"><span>정규 구성원 응답</span><strong>${regResp} / ${n}명</strong></div><div class="missing" style="margin-top:8px">${miss.length?"미응답: "+esc(miss.join(", ")):"모두 응답 완료"} · 기타 ${guest}명</div>`;
+  $("#adminMenuSummary").innerHTML=$("#menuSummary").innerHTML;
   const total=e.reduce((sum,o)=>sum+(o.items||[]).reduce((ss,i)=>ss+itemPrice(i)*Number(i.quantity||0),0),0);
   $("#totalPrice").textContent=money(total);
 
@@ -566,13 +695,14 @@ function renderSummary(){
 
   const groups=[];
   groups.push(`<section class="order-group">
-    <div class="order-group-title eating"><span>🍽️ 주문자</span><span>${e.length}명</span></div>
+    <div class="order-group-title eating"><span>주문 완료</span><span>${e.length}명</span></div>
     <div class="order-group-body">${e.length?e.map(rowHtml).join(""):'<div style="text-align:center;color:var(--muted);padding:16px">아직 주문한 사람이 없습니다.</div>'}</div>
   </section>`);
   groups.push(`<section class="order-group">
-    <div class="order-group-title skipping"><span>🙅 안 먹어요</span><span>${s.length}명</span></div>
+    <div class="order-group-title skipping"><span>식사 안 함</span><span>${s.length}명</span></div>
     <div class="order-group-body">${s.length?s.map(skipRowHtml).join(""):'<div style="text-align:center;color:var(--muted);padding:16px">미주문 응답이 없습니다.</div>'}</div>
   </section>`);
+  groups.push(`<section class="order-group"><div class="order-group-title pending"><span>미응답</span><span>${miss.length}명</span></div><div class="order-group-body"><div class="missing-names">${miss.length?miss.map(n=>`<span class="missing-name">${esc(n)}</span>`).join(""):"모두 응답 완료"}</div></div></section>`);
   $("#orders").innerHTML=groups.join("");
 }
 
@@ -604,39 +734,60 @@ function renderAdmin(){
     <button class="btn btn-danger small" data-del-member="${u.id}">삭제</button>
   </div>`).join("")||'<div style="color:var(--muted);padding:10px">등록된 사용자가 없습니다.</div>';
 
-  $("#restaurantAdminList").innerHTML=activeR().map(r=>{
-    const menus=activeM().filter(m=>m.restaurant_id===r.id);
-    return `<div style="border:1px solid var(--line);border-radius:13px;padding:10px;background:#fbfcfd">
-      <div class="admin-row two">
-        <div><span class="restaurant-title">${esc(r.name)}</span></div>
-        <div style="color:var(--muted);font-size:12px">${esc(r.description||"")}</div>
-        <button class="btn btn-light small" data-edit-restaurant="${r.id}">수정</button>
-        <button class="btn btn-danger small" data-del-restaurant="${r.id}">삭제</button>
-      </div>
-      ${menus.map(m=>`<div class="admin-row menu-admin"><div class="admin-name">${esc(m.name)}</div><div>${money(m.price)}</div><button class="btn btn-light small" data-edit-menu="${m.id}">수정</button><button class="btn btn-danger small" data-del-menu="${m.id}">삭제</button></div>`).join("")}
-      <button class="btn btn-light small" data-add-menu="${r.id}" style="margin-top:8px">+ 메뉴 추가</button>
-    </div>`;
-  }).join("");
+
+  renderRestaurantAdmin();
 }
+function renderRestaurantAdmin(){
+ const q=st.restaurantQuery.trim().toLocaleLowerCase().replace(/\s+/g,"");
+ const matches=v=>String(v||"").toLocaleLowerCase().replace(/\s+/g,"").includes(q);
+ $("#restaurantAdminList").innerHTML=activeR().map(r=>{
+  const all=activeM().filter(m=>m.restaurant_id===r.id),full=!q||matches(r.name)||matches(r.description),menus=full?all:all.filter(m=>matches(m.name));
+  if(!full&&!menus.length)return"";
+  return `<details class="restaurant-block" data-restaurant="${esc(r.id)}" ${q||st.openRestaurants.has(String(r.id))?"open":""}>
+    <summary><span class="restaurant-title">${esc(r.name)}</span><span class="restaurant-count">${q&&!full?menus.length+" / ":""}${all.length}개 메뉴</span></summary>
+    <div class="restaurant-content"><div class="admin-row two"><div style="color:var(--muted);font-size:13px">${esc(r.description||"")}</div><button class="btn btn-light small" data-edit-restaurant="${esc(r.id)}">수정</button><button class="btn btn-danger small" data-del-restaurant="${esc(r.id)}">삭제</button></div>
+    ${menus.map(m=>`<div class="admin-row menu-admin"><div class="admin-name">${esc(m.name)}</div><div>${money(m.price)}</div><button class="btn btn-light small" data-edit-menu="${esc(m.id)}">수정</button><button class="btn btn-danger small" data-del-menu="${esc(m.id)}">삭제</button></div>`).join("")}
+    <button class="btn btn-light btn-wide" data-add-menu="${esc(r.id)}" style="margin-top:8px">＋ 메뉴 추가</button></div></details>`;
+ }).join("")||'<div style="padding:15px;color:var(--muted)">검색 결과가 없습니다.</div>';
+ $("#restaurantAdminList").querySelectorAll("details[data-restaurant]").forEach(el=>el.addEventListener("toggle",()=>{if(st.restaurantQuery.trim())return; if(el.open)st.openRestaurants.add(el.dataset.restaurant);else st.openRestaurants.delete(el.dataset.restaurant)}));
+}
+function showAdminPage(page){
+ st.adminPage=page;
+ document.querySelectorAll("[data-admin-page]").forEach(b=>{b.classList.toggle("active",b.dataset.adminPage===page);b.setAttribute("aria-pressed",String(b.dataset.adminPage===page))});
+ ["settings","orders","restaurants","members"].forEach(v=>{const e=$("#admin-"+v);e.classList.toggle("hidden",v!==page);if(v===page)e.open=true});
+}
+
 
 function render(){
-  renderHeader();
-  renderOrderForm();
-  renderSummary();
-  renderAdmin();
+ renderHeader();renderOrderForm();renderSummary();renderAdmin();
 }
-
-async function refresh(silent=false){
-  try{
-    const d=await api();
-    Object.assign(st,{restaurants:d.restaurants||[],menus:d.menus||[],members:d.members||[],days:d.days||[],orders:d.orders||[],popularity:d.popularity||[]});
-    render();
-    $("#banner").classList.add("hidden");
-  }catch(e){
-    $("#banner").textContent="데이터 연결 오류: "+e.message;
-    $("#banner").classList.remove("hidden");
-    if(!silent)toast("데이터 연결을 확인해 주세요.");
+let requestNumber=0;
+async function refresh(silent=false,poll=false){
+ const request=++requestNumber, oldRestaurant=restaurant(st.slot)?.id,oldDate=st.loadedDate;
+ try{
+  const d=await api();
+  if(request!==requestNumber)return false;
+  Object.assign(st,{restaurants:d.restaurants||[],menus:d.menus||[],members:d.members||[],days:d.days||[],orders:d.orders||[],popularity:d.popularity||[]});
+  st.loadedDate=dateKey();
+  const changedSlot=(st.slot===2&&!day(2)),changed=oldRestaurant&&oldRestaurant!==restaurant(st.slot)?.id;
+  if(changedSlot||changed||(oldDate&&oldDate!==st.loadedDate)){
+   if(changedSlot)st.slot=1;
+   resetDraft();toast("주문 설정이 변경되어 선택 내역을 초기화했습니다.");
+   poll=false;
   }
+  if(poll){
+   renderHeader();renderSummary();
+   if(st.screen==="order"){renderMemberPicker();if(st.member&&(!currentOrder()||st.editing))updateCheckout()}
+  }else render();
+  $("#banner").classList.add("hidden");
+  return true;
+ }catch(e){
+  if(request!==requestNumber)return false;
+  $("#banner").textContent="데이터 연결 오류: "+e.message;
+  $("#banner").classList.remove("hidden");
+  if(!silent)toast("데이터 연결을 확인해 주세요.");
+  return false;
+ }
 }
 
 function openModal({title,fields=[],confirmText="확인"}){
@@ -664,89 +815,122 @@ async function confirmModal(title,text,confirmText="확인"){
   });
 }
 
+
 async function cancelOrder(name){
-  if(!await confirmModal("주문 취소",name+"님의 현재 주문을 취소할까요?","취소하기"))return;
-  await api({action:"cancel_order",date:dateKey(),order_slot:st.slot,member_name:name});
-  if(st.member===name){st.member=null;st.qty[st.slot]={};st.custom[st.slot]=[];st.note[st.slot]=""}
-  toast("주문을 취소했습니다.");
-  await refresh(true);
+ if(st.busy)return;
+ const slot=st.slot;
+ if(!await confirmModal("응답 취소",name+"님의 현재 응답을 취소할까요?","응답 취소"))return;
+ if(st.busy)return;
+ st.busy=true;
+ try{
+   await api({action:"cancel_order",date:dateKey(),order_slot:slot,member_name:name});
+   if(st.member===name)resetDraft();
+   st.orders=st.orders.filter(o=>!(Number(o.order_slot)===slot&&o.member_name===name));
+   renderOrderForm();renderSummary();toast("응답을 취소했습니다.");
+   await refresh(true);
+ }catch(e){toast("취소 실패: "+e.message)}
+ finally{st.busy=false;if(st.member&&(!currentOrder()||st.editing))updateCheckout()}
 }
 
-$("#orderTabs").onclick=e=>{
-  const b=e.target.closest("[data-slot]");if(!b)return;
-  st.slot=Number(b.dataset.slot);st.member=null;st.qty[st.slot]={};st.custom[st.slot]=[];st.note[st.slot]="";render();
+$("#orderTabs").onclick=async e=>{
+ const b=e.target.closest("[data-slot]");if(!b||st.busy||Number(b.dataset.slot)===st.slot)return;
+ if(!await confirmDiscard())return;
+ resetDraft();st.slot=Number(b.dataset.slot);resetDraft();render();
 };
-$("#memberGrid").onclick=e=>{
-  const other=e.target.closest("[data-other-member]");
-  if(other){
-    st.member=nextOtherName();
-    st.qty[st.slot]={};
-    st.custom[st.slot]=[];
-    st.note[st.slot]="";
-    renderOrderForm();
-    return;
-  }
-  const b=e.target.closest("[data-member]");if(!b)return;
-  st.member=b.dataset.member;
-  localStorage.setItem("meal-last-member",st.member);
-  renderOrderForm();
+$("#memberGrid").onclick=async e=>{
+ if(st.busy)return;
+ const other=e.target.closest("[data-other-member]"),b=e.target.closest("[data-member]");
+ if(!other&&!b)return;
+ const name=other?nextOtherName():b.dataset.member;
+ if(name===st.member)return;
+ if(!await confirmDiscard())return;
+ resetDraft(name);
+ if(!other&&regularMember(name))localSet("meal-last-member",name);
+ renderOrderForm();
 };
+$("#menuSearch").oninput=e=>{st.menuQuery=e.target.value;renderMenu()};
+$("#menuFilters").onclick=e=>{const b=e.target.closest("[data-filter]");if(b){st.menuFilter=b.dataset.filter;renderMenu()}};
+$("#noteInput").oninput=e=>{st.note[st.slot]=e.target.value};
+
 $("#menuGrid").onclick=e=>{
-  if(e.target.closest("[data-official-link]"))return;
+  if(st.busy||e.target.closest("[data-official-link]"))return;
   const plus=e.target.closest("[data-plus]"),minus=e.target.closest("[data-minus]");
   if(plus){const id=plus.dataset.plus;st.qty[st.slot][id]=Math.min(99,Number(st.qty[st.slot][id]||0)+1);renderMenu();return}
   if(minus){const id=minus.dataset.minus,n=Math.max(0,Number(st.qty[st.slot][id]||0)-1);if(n)st.qty[st.slot][id]=n;else delete st.qty[st.slot][id];renderMenu();return}
-  const card=e.target.closest("[data-menu]");if(card){const id=card.dataset.menu;st.qty[st.slot][id]=Math.min(99,Number(st.qty[st.slot][id]||0)+1);renderMenu()}
+
 };
 $("#customMenuList").onclick=e=>{
+  if(st.busy)return;
   const p=e.target.closest("[data-cplus]"),m=e.target.closest("[data-cminus]"),d=e.target.closest("[data-cdel]");
   if(p){const x=st.custom[st.slot].find(i=>i.id===p.dataset.cplus);if(x)x.quantity=Math.min(99,x.quantity+1);renderMenu()}
   if(m){const x=st.custom[st.slot].find(i=>i.id===m.dataset.cminus);if(x)x.quantity=Math.max(1,x.quantity-1);renderMenu()}
   if(d){st.custom[st.slot]=st.custom[st.slot].filter(i=>i.id!==d.dataset.cdel);renderMenu()}
 };
 $("#addCustomMenuBtn").onclick=async()=>{
+  if(st.busy)return;
   const v=await openModal({title:"직접 메뉴 추가",fields:[{key:"name",label:"메뉴 이름"},{key:"price",label:"가격 (모르면 0)",type:"number",value:"0"}],confirmText:"추가"});
   if(!v?.name.trim())return;
   st.custom[st.slot].push({id:crypto.randomUUID(),name:v.name.trim().slice(0,60),price:Math.max(0,Number(v.price||0)),quantity:1});
   renderMenu();
 };
-$("#skipOrderBtn").onclick=async()=>{
-  if(!st.member)return toast("이름을 먼저 선택해 주세요.");
-  try{
-    await api({action:"submit_order",date:dateKey(),order_slot:st.slot,name:st.member,will_eat:false,items:[],note:"",token:token(st.member,st.slot)});
-    toast("미주문으로 응답했습니다.");
-    await refresh(true);
-  }catch(e){toast(e.status===409?"같은 이름으로 이미 응답되어 있습니다.":"저장 실패: "+e.message)}
-};
 
-$("#saveBtn").onclick=async()=>{
-  if(!st.member)return toast("이름을 먼저 선택해 주세요.");
-  const regular=Object.entries(st.qty[st.slot]).filter(([,q])=>Number(q)>0).map(([menu_id,quantity])=>({menu_id,quantity:Number(quantity)}));
-  const custom=(st.custom[st.slot]||[]).map(x=>({custom_name:x.name,custom_price:Number(x.price||0),quantity:Number(x.quantity||1)}));
-  const items=[...regular,...custom];
-  if(items.length===0)return toast("메뉴를 1개 이상 선택해 주세요.");
-  st.note[st.slot]=$("#noteInput").value.trim();
-  try{
-    await api({action:"submit_order",date:dateKey(),order_slot:st.slot,name:st.member,will_eat:true,items,note:st.note[st.slot],token:token(st.member,st.slot)});
-    toast("주문이 저장되었습니다.");
-    await refresh(true);
-  }catch(e){toast(e.status===409?"같은 이름으로 이미 주문되어 있습니다.":"저장 실패: "+e.message)}
-};
-$("#orders").onclick=e=>{const b=e.target.closest("[data-cancel]");if(b)cancelOrder(b.dataset.cancel)};
-
-function goToOrderScreen(){
-  $("#adminPanel").classList.add("hidden");
-  $("#userView").classList.remove("hidden");
-  render();
-  window.scrollTo({top:0,behavior:"smooth"});
+async function submitResponse(willEat){
+ if(st.busy)return;
+ if(!st.member)return toast("이름을 먼저 선택해 주세요.");
+ const items=willEat?selectedItems():[];
+ if(willEat&&!items.length)return toast("메뉴를 1개 이상 선택해 주세요.");
+ if(willEat&&items.some(i=>i.menu_id&&!activeM().some(m=>String(m.id)===String(i.menu_id)&&m.restaurant_id===restaurant(st.slot)?.id)))return toast("메뉴 정보가 변경되었습니다. 새로고침 후 다시 선택해 주세요.");
+ if(!willEat&&selectedItems().length&&!await confirmModal("식사 안 함","선택한 메뉴를 저장하지 않고 식사 안 함으로 응답할까요?","응답하기"))return;
+ if(st.busy)return;
+ const name=st.member,slot=st.slot,date=dateKey(),note=willEat?String(st.note[slot]||"").trim():"";
+ st.busy=true;updateCheckout();
+ try{
+   await api({action:"submit_order",date,order_slot:slot,name,will_eat:willEat,items,note,token:token(name,slot)});
+   if(willEat)rememberMenus(items);
+   const existing=currentOrder();
+   const saved={...existing,member_name:name,order_slot:slot,will_eat:willEat,items,note};
+   st.orders=st.orders.filter(o=>!(Number(o.order_slot)===slot&&o.member_name===name));st.orders.push(saved);
+   st.editing=false;st.qty[slot]={};st.custom[slot]=[];st.note[slot]="";
+   toast(willEat?"주문이 저장되었습니다.":"식사 안 함으로 응답했습니다.");
+   renderOrderForm();renderSummary();
+   await refresh(true);
+ }catch(e){toast(e.status===409?"이미 응답된 이름입니다. 기존 주문은 처음 주문한 기기에서 수정해 주세요.":"저장 실패: "+e.message)}
+ finally{st.busy=false;if(st.member&&(!currentOrder()||st.editing))updateCheckout()}
 }
-$("#adminToggle").onclick=()=>{$("#userView").classList.add("hidden");$("#adminPanel").classList.remove("hidden");renderAdmin()};
+$("#skipOrderBtn").onclick=()=>submitResponse(false);
+$("#saveBtn").onclick=()=>submitResponse(true);
+$("#orders").onclick=e=>{const b=e.target.closest("[data-cancel]");if(b)cancelOrder(b.dataset.cancel)};
+function goScreen(screen){
+ if(st.busy)return;
+ st.screen=screen;
+ $("#userView").classList.toggle("hidden",screen==="admin");
+ $("#orderScreen").classList.toggle("hidden",screen!=="order");
+ $("#summaryScreen").classList.toggle("hidden",screen!=="summary");
+ $("#adminPanel").classList.toggle("hidden",screen!=="admin");
+ document.querySelector(".hero").classList.toggle("hidden",screen==="admin");
+ document.querySelectorAll("[data-screen]").forEach(b=>{const active=b.dataset.screen===screen;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+ if(screen==="admin"){renderAdmin();showAdminPage(st.adminPage)}
+ else if(screen==="order")renderOrderForm();
+ else renderSummary();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function goToOrderScreen(){goScreen("order")}
+document.querySelectorAll("[data-screen]").forEach(b=>b.onclick=()=>goScreen(b.dataset.screen));
 $("#backToOrder").onclick=goToOrderScreen;
-$("#floatingOrderBtn").onclick=goToOrderScreen;
+$("#adminToSummary").onclick=$("#adminMoreOrders").onclick=()=>goScreen("summary");
+document.querySelectorAll("[data-admin-page]").forEach(b=>b.onclick=()=>showAdminPage(b.dataset.adminPage));
+$("#restaurantSearch").oninput=e=>{st.restaurantQuery=e.target.value;renderRestaurantAdmin()};
+$("#refreshBtn").onclick=async()=>{
+ if(st.busy)return;
+ if(st.screen==="admin"&&!await confirmModal("새로고침","저장하지 않은 관리자 설정은 초기화될 수 있습니다.","새로고침"))return;
+ const ok=await refresh(false,false);if(ok)toast("최신 주문 정보를 불러왔습니다.");
+};
+
 $("#copySummaryBtn").onclick=async()=>{
   const r=restaurant(st.slot),list=slotOrders(st.slot),counts={};
   list.filter(o=>o.will_eat).forEach(o=>(o.items||[]).forEach(i=>{const n=itemName(i);counts[n]=(counts[n]||0)+Number(i.quantity||0)}));
-  const lines=[`[${r?.name||"오늘 주문"}]`,...Object.entries(counts).map(([n,c])=>`- ${n} × ${c}`),"",...list.map(o=>`${o.member_name}: ${o.will_eat?(o.items||[]).map(i=>itemName(i)+" ×"+i.quantity).join(", "):"주문 안 함"}`)];
+  const eat=list.filter(o=>o.will_eat),skip=list.filter(o=>!o.will_eat),miss=missingNames(st.slot);const total=eat.reduce((a,o)=>a+(o.items||[]).reduce((b,i)=>b+itemPrice(i)*Number(i.quantity||0),0),0);
+  const lines=[`[${r?.name||"오늘 주문"}]`,...Object.entries(counts).map(([n,c])=>`- ${n} × ${c}`),`총 금액: ${money(total)}`,"",`[주문 완료 ${eat.length}명]`,...eat.map(o=>`${o.member_name}: ${(o.items||[]).map(i=>itemName(i)+" ×"+i.quantity).join(", ")}${o.note?" ("+o.note+")":""}`),`[식사 안 함 ${skip.length}명] ${skip.map(o=>o.member_name).join(", ")||"-"}`,`[미응답 ${miss.length}명] ${miss.join(", ")||"-"}`];
   try{await navigator.clipboard.writeText(lines.join("\n"));toast("주문 요약을 복사했습니다.")}catch{toast("복사하지 못했습니다.")}
 };
 
@@ -786,9 +970,11 @@ $("#restaurantAdminList").onclick=async e=>{
   if(am){const v=await openModal({title:"메뉴 추가",fields:[{key:"name",label:"메뉴명"},{key:"price",label:"가격",type:"number",value:"0"}],confirmText:"추가"});if(v?.name.trim()){await api({action:"admin_add_menu",restaurant_id:am.dataset.addMenu,name:v.name.trim(),price:Number(v.price||0)});toast("메뉴를 추가했습니다.");await refresh(true)}}
 };
 
+window.addEventListener("unhandledrejection",e=>{e.preventDefault();toast("처리하지 못했습니다: "+(e.reason?.message||"연결을 확인해 주세요."))});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#modalBackdrop").classList.contains("show"))$("#modalCancel").click()});
 $("#dateText").textContent=new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(new Date());
 await refresh();
-setInterval(()=>{if(!$("#adminPanel").classList.contains("hidden"))return;refresh(true)},8000);
+setInterval(()=>{if(st.screen==="admin"||st.busy||$("#modalBackdrop").classList.contains("show"))return;refresh(true,true)},8000);
 </script>
 </body>
 </html>
