@@ -190,7 +190,7 @@ body{background:var(--bg);font-size:15px;line-height:1.5}
 .member-btn.unanswered{background:#f7f9fb}.member-btn.unanswered .status-label{color:#687386}
 .member-btn.active{border:2px solid var(--navy);box-shadow:0 0 0 2px #dae4fa}
 .member-btn.other{background:#eef3ff;border-color:#aabce8}.member-btn.other .status-label{color:#536492}
-.skip-choice-wrap{margin-top:20px;padding-top:18px}.skip-choice{font-weight:800}
+#menuSection{scroll-margin-top:12px}.skip-choice-wrap{margin-top:20px;padding-top:18px}.skip-choice{font-weight:800}
 .menu-tools{display:grid;gap:10px;margin:7px 0 12px}.search-field{position:relative}.search-field input{padding-left:39px;padding-right:12px;min-height:46px}.search-field svg{position:absolute;left:12px;top:14px;color:var(--muted);pointer-events:none}
 .filter-list{display:flex;gap:7px;flex-wrap:wrap}.filter-btn{border:1px solid var(--line);border-radius:999px;background:#fff;padding:8px 13px;min-height:40px;color:#4c5870;cursor:pointer;font-size:13px;font-weight:750}.filter-btn.active{background:var(--navy);border-color:var(--navy);color:#fff}
 .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -310,14 +310,15 @@ details.admin-block>summary{font-size:17px;padding:15px}.admin-content{padding:1
         <div class="guest-meta" id="guestCount">기타 응답 0명 · 응답률에서 제외</div>
       </div>
       <div class="summary-stats">
-        <div class="stat"><strong id="eatCount">0</strong><span>주문자</span></div>
-        <div class="stat"><strong id="skipCount">0</strong><span>안 먹어요</span></div>
+        <div class="stat"><strong id="eatCount">0</strong><span>전체 주문자</span></div>
+        <div class="stat"><strong id="skipCount">0</strong><span>전체 식사 안 함</span></div>
         <div class="stat"><strong id="totalMenuCount">0</strong><span>총 주문 수량</span></div>
         <div class="stat"><strong id="menuKinds">0</strong><span>메뉴 종류</span></div>
       </div>
+      <div class="summary-total"><span>예상 주문 금액</span><strong id="totalPrice">0원</strong></div>
       <div><h3 class="label" style="margin:0 0 8px">메뉴별 주문 내역</h3><div id="menuSummary" class="summary-menu"></div></div>
       <div id="orders" class="people-list"></div>
-      <div class="summary-total"><span>예상 주문 금액</span><strong id="totalPrice">0원</strong></div>
+      
     </section>
   </div>
 
@@ -554,11 +555,13 @@ function renderMemberPicker(){
 function menuCategory(m){
  const n=String(m.name||"");
  if(/김밥/.test(n))return"김밥";
+ if(/주먹밥/.test(n))return"주먹밥";
  if(/라면|라멘|우동|국수|쫄면|냉면|짜장|짬뽕|파스타|칼국수|수제비|소바|스파게티/.test(n))return"면류";
- if(/떡볶이|튀김|순대|떡꼬치|어묵|만두|핫도그|소떡/.test(n))return"분식";
+ if(/떡만두국|만둣국|만두국|떡국/.test(n))return"식사류";
+ if(/떡볶이|튀김|순대|떡꼬치|어묵|오뎅|만두|핫도그|소떡/.test(n))return"분식";
  if(/커피|라떼|아메리카노|모카|에이드|스무디|주스|프라페|초코|음료|밀크티|차$|티$/.test(n))return"음료";
  if(/도시락/.test(n))return"도시락";
- if(/밥|찌개|국밥|정식|덮밥|카레|돈까스|돈가스|돈카츠|비빔|제육|백반|탕|국$/.test(n))return"식사류";
+ if(/밥|찌개|국밥|정식|덮밥|카레|돈까스|돈가스|돈카츠|비빔|제육|백반|탕|국$|육개장|오므라이스|뚝배기|불고기/.test(n))return"식사류";
  return"기타 메뉴";
 }
 function recentKey(){return "meal-recent:"+encodeURIComponent(st.member||"")+":"+String(restaurant(st.slot)?.id||"")}
@@ -847,6 +850,7 @@ $("#memberGrid").onclick=async e=>{
  resetDraft(name);
  if(!other&&regularMember(name))localSet("meal-last-member",name);
  renderOrderForm();
+ if(!currentOrder())$("#menuSection").scrollIntoView({behavior:"smooth",block:"start"});
 };
 $("#menuSearch").oninput=e=>{st.menuQuery=e.target.value;renderMenu()};
 $("#menuFilters").onclick=e=>{const b=e.target.closest("[data-filter]");if(b){st.menuFilter=b.dataset.filter;renderMenu()}};
